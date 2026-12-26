@@ -1,141 +1,46 @@
+# Web3 Game (Unity WebGL)
 
-# Web3‑Game‑Unity‑Engine
+> A Unity WebGL game behind a MetaMask wallet login, with a dashboard page.
 
-WebGL game built with **Unity Engine** that integrates **Web3 blockchain connectivity** (wallet support & smart contract interactions). This project demonstrates a basic Web3 game architecture using Unity → WebGL as the platform.
+Visitors connect a MetaMask wallet, see a dashboard with charts and a map, and then start the Unity game in the browser. The wallet is used only to sign in; the page contains no smart contract of its own.
 
----
+## Files
 
-## 🚀 Project Overview
+- `index.html` - wallet login, dashboard and game loader
+- `Build/` - Unity WebGL build
+- `TemplateData/` - Unity loading-screen files
+- `app.js` - minimal MetaMask connection example
+- `app.py` - Tkinter window that starts the mining program
+- `Miner/` - third-party PhoenixMiner 6.2c for Windows
+- `Screenshot/` - screenshots
+- `package.json` - web3 and ethers dependencies
 
-**Web3‑Game‑Unity‑Engine** aims to:
+## Screenshots
 
-- Run a **Unity game in WebGL** deployed to the web.
-- Connect to **Web3 wallets** from the Unity build.
-- Interact with blockchain features like wallet authentication and smart contract calls.
-- Provide a foundation for building **blockchain‑enabled gameplay** (tokens, NFTs, in‑game economics).
+![Screenshot 1](Screenshot/1.png)
+![Screenshot 2](Screenshot/2.png)
 
-📌 Ideal for developers experimenting with **Unity + Web3 game development** and WebGL deployment.
+## Getting started
 
----
-
-## 🧠 Features
-
-- 🌐 **Unity WebGL Build** for browser play.
-- 🔑 **Connect Web3 Wallets** (e.g., MetaMask / WalletConnect).
-- 🔗 **Smart Contract Interactions** (read/write to deployed contracts).
-- 🎮 Web3 network integration inside Unity game scenes.
-- 📦 Sample UI components for wallet connection and account display.
-
-> Tip: Unity Web3 integration normally uses SDKs such as [web3.unity (ChainSafe)](https://github.com/ChainSafe/web3.unity) or Moralis/thirdweb SDKs to facilitate chain communication and wallet connectivity.
-
----
-
-## 🛠 Project Structure
-
-```
-Web3-Game-Unity-Engine/
-├── Assets/                 # Unity game assets & scripts
-├── ProjectSettings/        # Unity settings
-├── README.md
-├── WebGLBuild/             # WebGL build output (HTML/JS/WebAssembly)
-├── Contracts/ (optional)   # Smart contract code (if part of project)
-└── Docs/                   # Documentation and notes
+```bash
+git clone https://github.com/DURKESH-KUMAR/Web3-Game-Unity-Engine.git
+cd Web3-Game-Unity-Engine
+git lfs pull
 ```
 
----
+Large files are stored with [Git LFS](https://git-lfs.com/), so install it first.
 
-## 📥 Installation
-
-1. **Clone the repo**
-   ```bash
-   git clone https://github.com/DURKESH-KUMAR/Web3-Game-Unity-Engine.git
-   ```
-
-2. **Open in Unity**
-   - Launch **Unity Hub**
-   - Add the project folder
-   - Open it with a compatible Unity version (Unity 2021+ recommended)
-
-3. **Install Web3 SDK**
-   Add your chosen Web3 SDK to the project:
-   - ChainSafe `web3.unity` ([github.com](https://github.com/ChainSafe/web3.unity))
-   - Moralis Unity SDK ([github.com](https://github.com/MoralisWeb3/web3-unity-sdk))
-   - Or Thirdweb Unity package
-
-4. **Configure Wallet**
-   - Add wallet connect code/UI
-   - Set RPC endpoints in `Web3Manager` (or equivalent)
-
----
-
-## 📦 Usage
-
-### 🕹 Run in Unity Editor
-
-- Hit **Play** in the Unity Editor
-- Use the Connect Wallet button to link to a test wallet
-- Gameplay should interact with smart contracts (read account info, token balance, NFTs, etc.)
-
-### 🌍 Build for Web
-
-- Set platform → **WebGL**
-- Build and host the `WebGLBuild/`
-- Open the hosted URL in a browser with MetaMask
-
-Example build settings:
-
+You need Node.js and a browser with [MetaMask](https://metamask.io/).
+```bash
+npm install
+npx live-server
 ```
-File → Build Settings → WebGL → Build
-```
+Connect your wallet on the page that opens, then start the game.
 
----
+## About the miner
 
-## 🧪 Example Code Snippet
+`Miner/` contains a third-party cryptocurrency mining program. **The web game does not need it.** Antivirus software commonly flags such programs, and mining uses a lot of power. Do not run it unless you understand it, trust its source and own the computer.
 
-```csharp
-using Web3Unity;
-using UnityEngine;
+## Author
 
-public class WalletConnect : MonoBehaviour
-{
-    async void Start()
-    {
-        await Web3Unity.Instance.Initialize();
-        string address = await Web3Unity.Web3.Account.GetAddress();
-        Debug.Log("Connected Wallet: " + address);
-    }
-}
-```
-
-> Example uses a general Web3 Unity SDK pattern; actual implementation depends on installed package.
-
----
-
-## 💡 Tips for Developers
-
-- Support EVM chains like Ethereum, Polygon, etc.
-- Use **testnets** (Goerli, Mumbai) during development.
-- If deploying contracts, optimize them with tools like Hardhat or Truffle.
-- Keep private keys and RPC URLs secure.
-
----
-
-## 📚 Resources
-
-| Topic | Resource |
-|-------|----------|
-| Web3 Unity SDK | https://github.com/ChainSafe/web3.unity |
-| Moralis Unity SDK | https://github.com/MoralisWeb3/web3-unity-sdk |
-| Unity WebGL Docs | https://docs.unity3d.com/Manual/webgl-building.html |
-
----
-
-## 📜 License
-
-Specify your license here (e.g., MIT)
-
----
-
-## ⭐ Contribution
-
-Contributions, issues, and feature requests are welcome!
+**Durkesh Kumar S** - [GitHub](https://github.com/DURKESH-KUMAR) | [LinkedIn](https://www.linkedin.com/in/durkeshkumar)
